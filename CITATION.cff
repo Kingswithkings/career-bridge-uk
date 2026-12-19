@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "CareerBridge UK"
+abstract: >-
+  AI-powered career guidance platform for UK job seekers: CV analysis and
+  revision, job matching with live Adzuna vacancies, and interview practice.
+type: software
+authors:
+  - family-names: Idogu
+    given-names: Kings Uthana
+    orcid: "https://orcid.org/0009-0009-4989-8126"
+    affiliation: "1 Kings Ltd"
+repository-code: "https://github.com/Kingswithkings/career-bridge-uk"
+url: "https://career-bridge-uk.vercel.app"
+license: MIT
+keywords:
+  - career guidance
+  - language-model applications
+  - job retrieval
+  - FastAPI
+  - Next.js
+preferred-citation:
+  type: report
+  title: "CareerBridge UK: An Engineering Report on a Contextual AI Career Guidance Platform"
+  authors:
+    - family-names: Idogu
+      given-names: Kings Uthana
+      orcid: "https://orcid.org/0009-0009-4989-8126"
+      affiliation: "1 Kings Ltd"
+  institution:
+    name: "1 Kings Ltd"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo

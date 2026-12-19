@@ -1,44 +1,93 @@
-CareerBridge UK 🇬🇧
+# CareerBridge UK 🇬🇧
 
-AI-powered career mentor for international students and migrants in the UK.
+AI-powered career mentor for graduates, international students and other job seekers in the UK.
 
-🚀 Features
+Live app: <https://career-bridge-uk.vercel.app>
 
-- AI CV Analyzer
-- UK-standard CV Generator
-- Job Match Engine
-- Interview Preparation Engine
-- AI Mock Interview (real-time feedback)
+## Features
 
-🧠 Tech Stack
+- **CV analyser:** score, strengths, gaps, missing UK keywords and an action plan for a target role
+- **UK CV generator:** rewrites a CV in UK format without inventing experience, and can build an improved CV from an earlier analysis
+- **Job match:** compares a CV with a job description and lists live vacancies from the Adzuna UK job search API
+- **Job search:** location-aware Adzuna search with a fallback when a place returns no results
+- **Interview preparation:** role-specific questions with STAR answers, plus an AI mock interview with turn-by-turn feedback
+- **Body-language practice (experimental):** in-browser MediaPipe face and hand landmarks give simple visibility and expression feedback. The score is a heuristic, not an assessment of interview ability.
+- **Accounts and saved results:** registration, login, password reset and per-user saved results
 
-- Frontend: Streamlit
-- Backend: FastAPI
-- AI: OpenAI
-- Database: PostgreSQL (planned)
+## Tech stack
 
-📦 Project Structure
+| Layer | Technology |
+|---|---|
+| Web client | Next.js 16, React 19 (`frontend/careerbridge-frontend`) |
+| API | FastAPI, Pydantic, SQLAlchemy 2 (`backend/app`) |
+| AI | OpenAI Chat Completions (default model `gpt-4o-mini`) |
+| Vacancies | Adzuna UK job search API |
+| Database | SQLite for local development, PostgreSQL in production via `DATABASE_URL` |
+| Email and analytics | Zoho Mail HTTPS API or SMTP; PostHog |
 
-- backend/ → API + AI logic
-- frontend/ → Streamlit app
-- docs/ → PRD and documentation
+An earlier Streamlit client is still in `frontend/app.py`, but the Next.js client is the current one.
 
-🎯 Goal
+## Project structure
 
-Help users go from:
+```text
+backend/
+  app/
+    main.py          FastAPI entry point and router registration
+    config.py        settings read from environment variables
+    api/routes/      auth, CV, interview, jobs, results and feedback routes
+    services/        CV, interview, job match, job search, AI and email logic
+    utils/           CV file parser and password/token helpers
+  tests/             unittest modules
+  scripts/           Zoho Mail setup helper
+frontend/
+  careerbridge-frontend/   Next.js client
+  app.py                   legacy Streamlit client
+docs/                PRD and documentation
+```
 
-CV → Job → Interview → Offer
+## Local setup
 
-🛠️ Local Setup
+Docker is not required. Run all commands from the repository root.
 
-Docker is not required for local development. Use the Python virtualenvs:
-
-Backend:
+### Backend
 
 ```bash
-cd /Users/1stkings/Careerbridge-uk
-backend/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+python3 -m venv backend/.venv
+source backend/.venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
+
+Create `backend/.env` with at least:
+
+```text
+OPENAI_API_KEY=<your OpenAI key>
+ADZUNA_APP_ID=<your Adzuna app ID>
+ADZUNA_APP_KEY=<your Adzuna app key>
+SECRET_KEY=<a long random string>
+```
+
+Optional settings: `OPENAI_MODEL`, `OPENAI_TIMEOUT_SECONDS`, `OPENAI_MAX_OUTPUT_TOKENS`,
+`DATABASE_URL`, `FRONTEND_URL`, `APP_ENV`, `POSTHOG_API_KEY` and `POSTHOG_HOST`.
+API documentation is served at <http://127.0.0.1:8000/docs>.
+
+### Frontend
+
+```bash
+cd frontend/careerbridge-frontend
+npm ci
+NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000 npm run dev
+```
+
+Open <http://localhost:3000>. The API allows requests from this origin.
+
+### Tests
+
+```bash
+python -m unittest backend.tests.test_zoho_mail backend.tests.test_zoho_setup -v
+```
+
+## Deployment and email
 
 For deployment, set `DATABASE_URL` to a persistent PostgreSQL database. The
 default SQLite database is only suitable for local development; on ephemeral
@@ -94,20 +143,14 @@ when no name is supplied. Email delivery failures are logged without blocking
 registration. Delivery requires a configured email provider; background tasks do not
 automatically retry failed sends.
 
-Frontend:
+## Technical report
 
-```bash
-cd /Users/1stkings/Careerbridge-uk
-BACKEND_URL=http://127.0.0.1:8000 frontend/.venv/bin/streamlit run frontend/app.py --server.address 127.0.0.1 --server.port 8501
-```
+An engineering report on this project, *CareerBridge UK: An Engineering Report on a
+Contextual AI Career Guidance Platform* (Kings Uthana Idogu, 2026), describes the
+architecture, prompt construction, job search fallback, security trade-offs and an
+offline evaluation at commit `1ab1a42`. It is archived on Zenodo; see
+[`CITATION.cff`](CITATION.cff) for citation details.
 
-Open:
+## Licence
 
-```text
-http://localhost:8501
-```
-
-Notes for macOS:
-
-- `docker --version` fails with `zsh: command not found: docker` unless Docker Desktop is installed. You can ignore this for local Python development.
-- `date -d` is a Linux command. On macOS, use `date -j -f` for parsing dates, or use normal `date` for the current date/time.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Kings Uthana Idogu, 1 Kings Ltd.
