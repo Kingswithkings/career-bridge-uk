@@ -1,5 +1,7 @@
 # CareerBridge UK 🇬🇧
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25432990.svg)](https://doi.org/10.5281/zenodo.25432990)
+
 AI-powered career mentor for graduates, international students and other job seekers in the UK.
 
 Live app: <https://career-bridge-uk.vercel.app>
@@ -148,8 +150,9 @@ automatically retry failed sends.
 An engineering report on this project, *CareerBridge UK: An Engineering Report on a
 Contextual AI Career Guidance Platform* (Kings Uthana Idogu, 2026), describes the
 architecture, prompt construction, job search fallback, security trade-offs and an
-offline evaluation at commit `1ab1a42`. It is archived on Zenodo; see
-[`CITATION.cff`](CITATION.cff) for citation details.
+offline evaluation at commit `1ab1a42`. It is archived on Zenodo at
+<https://doi.org/10.5281/zenodo.25432990>; see [`CITATION.cff`](CITATION.cff) for
+citation details.
 
 ## Licence
 
